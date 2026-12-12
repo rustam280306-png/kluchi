@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ключи китайского</title>
+<meta name="claude:search" content="Тренажёр для изучения всех 214 ключей китайской письменности по уровням, от самых частых к редким. Карточки с интервальным повторением, тесты с вариантами, поиск ключа внутри иероглифа и рисование черт с анимацией порядка написания. Красная полоса с большим анимированным иероглифом, сетка уровней и карточки ключей. Похоже на Anki или Skritter для радикалов.">
+<meta name="theme-color" content="#cf2a1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ключи">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#151112);--ink:light-dark(#1c1416,#f3ebe9);--mute:light-dark(#75676a,#a99a9c);
+--card:light-dark(#f7f1ef,#221b1c);--line:light-dark(#e8dcd9,#3d3234);
+--red:light-dark(#cf2a1f,#f05547);--band:light-dark(#cf2a1f,#7f1a13);--gold:light-dark(#e9a800,#ffc933);
+--ok:light-dark(#177d46,#45c682);--lrn:light-dark(#e9a800,#d9a200)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+.h{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:600}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h2{font-size:24px;line-height:1.2;margin:36px 0 14px}
+h3{font-size:18px;margin:22px 0 10px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+.mute{color:var(--mute)}
+kbd{font:500 12px Onest,sans-serif;opacity:.7;border:1px solid currentColor;border-radius:5px;padding:0 5px}
+
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+.seal{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--red);color:#fff;font-size:21px}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{padding:9px 12px;border-radius:9px;text-decoration:none;font-weight:500}
+nav a.on{background:var(--card)}
+@media(max-width:440px){.lg2{display:none}}
+.top .sync{display:none;font-size:13px;color:var(--mute);margin-left:auto}
+@media(min-width:760px){.top .sync{display:block}.top .sync+nav{margin-left:8px}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer;text-decoration:none;background:var(--card);color:var(--ink);font-size:16px}
+.btn.pri{background:var(--red);color:#fff}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn:focus-visible,a:focus-visible,input:focus-visible,.opt:focus-visible,.chip:focus-visible,.ex:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row.c{justify-content:center}
+
+.hero,.band{background:var(--band);color:#fff}
+.hero .btn.pri,.band .btn.pri{background:#fff;color:#b3150c}
+.hero .btn.ghost,.band .btn.ghost{background:rgba(255,255,255,.17);color:#fff}
+.hero .wrap{display:grid;gap:24px;padding-block:32px 40px;align-items:center}
+@media(min-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr) auto}}
+.hero p{margin:0 0 22px;max-width:34em;font-size:17px;opacity:.93}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px;margin-bottom:26px}
+.stat b{display:block;font-size:38px;line-height:1;font-weight:800}
+.stat span{font-size:14px;opacity:.88}
+.hero-pic{justify-self:center;text-align:center}
+.hero-cap{display:inline-block;margin-top:12px;font-size:17px;text-decoration:none}
+.hero-cap .h{font-size:24px;margin-right:4px}
+
+.box{position:relative;aspect-ratio:1;border:2px solid var(--line);border-radius:6px;background:var(--bg);container-type:inline-size}
+.box>svg:not(.gl){position:relative;display:block}
+.gl{position:absolute;inset:0;width:100%;height:100%}
+.gl path{fill:none;stroke:var(--line);stroke-width:.5;stroke-dasharray:2 2}
+.fb{position:absolute;inset:0;display:grid;place-items:center;font:600 70cqw/1 "Noto Serif SC",serif}
+.hw{width:min(280px,70vw);background:transparent;border-color:rgba(255,255,255,.6)}
+.hw .gl path{stroke:rgba(255,255,255,.38)}
+@media(min-width:640px){.hw{width:clamp(220px,30vw,320px)}}
+
+.levels{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.lvl{display:block;padding:16px;border-radius:14px;background:var(--card);text-decoration:none;border:2px solid transparent}
+.lvl.cur{border-color:var(--red)}
+.lvl.lock{opacity:.55}
+.lvl-top{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.lvl.cur .lvl-top span:last-child{color:var(--red);font-weight:700}
+.lvl-name{font-weight:700;font-size:18px;margin:2px 0 6px}
+.lvl-g{font-size:24px;letter-spacing:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);border-radius:9px;transition:width .3s}
+.lvl-meta{font-size:14px;color:var(--mute);margin-top:6px}
+.note{color:var(--mute);max-width:46em;margin:20px 0 48px}
+.note+.note{margin-top:-36px;font-size:14px}
+
+.band{padding:22px 0 28px}
+.band p{margin:0 0 18px;opacity:.93}
+.back{display:inline-block;margin-bottom:10px;text-decoration:none;opacity:.9;padding:6px 0}
+.locked{background:rgba(0,0,0,.16);border-radius:14px;padding:16px;max-width:560px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:14px;margin:18px 0 14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.tile{display:grid;justify-items:center;align-content:start;text-align:center;padding:14px 8px 12px;background:var(--card);border-radius:14px;text-decoration:none;gap:1px}
+.tile .tg{font-size:50px;line-height:1.15}
+.tile.s0 .tg{color:var(--mute)}
+.tile .tv{font-size:15px;color:var(--mute);min-height:1.5em}
+.tile .tm{font-weight:600;font-size:15px;line-height:1.25}
+.tile .tp{font-size:14px;color:var(--mute)}
+.dots{display:flex;gap:4px;margin-top:7px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--red)}
+.s1 .dots i.on{background:var(--lrn)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 48px}
+.pager a{font-weight:700;text-decoration:none;padding:10px 0}
+.search{width:100%;max-width:480px;min-height:48px;font-size:16px;padding:10px 14px;border-radius:12px;border:0;background:#fff;color:#1c1416}
+.lvgroup[hidden]{display:none}
+
+.crumbs{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding-top:18px}
+.crumbs>a{font-weight:600;text-decoration:none;padding:8px 0}
+.rcard{display:grid;gap:24px;padding:18px 0 40px}
+@media(min-width:760px){.rcard{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:40px}}
+.rc-pic{display:grid;gap:12px;justify-items:center}
+.rc-pic .box{width:min(300px,78vw)}
+.rc-num{color:var(--mute);font-size:14px}
+.rc-mean{font-size:clamp(30px,4.4vw,46px);font-weight:800;line-height:1.1;margin:6px 0}
+.rc-py{font-size:24px;color:var(--red);font-weight:700}
+.rc-hint{font-size:17px;max-width:36em;margin:10px 0}
+.vars{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px}
+.chip{min-height:46px;min-width:46px;padding:2px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:26px}
+.exs{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.ex{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;background:var(--card);border:0;text-align:left;cursor:pointer;min-height:76px}
+.ex .box{width:56px;flex:none;border-width:1px}
+.ex-w{font-size:30px;line-height:1;flex:none}
+.ex b{display:block;font-weight:700}
+.ex small{display:block;color:var(--mute);font-size:14px}
+.emo{font-family:system-ui,sans-serif}
+
+.ses{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;display:flex;flex-direction:column}
+.ses[hidden]{display:none}
+.ses-top{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.ses-top .bar{flex:1}
+.ses-title{font-weight:700;max-width:40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ses-count{font-size:14px;color:var(--mute);white-space:nowrap}
+.x{width:44px;height:44px;border-radius:10px;border:0;background:var(--card);cursor:pointer;font-size:18px;flex:none}
+.ses-body{width:100%;max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.ses-body.wide{max-width:1100px}
+.big-g{font-size:clamp(110px,26vw,170px);line-height:1.05}
+.fc{display:grid;justify-items:center;text-align:center;gap:6px;padding-top:10px}
+.fc .rc-hint{margin:6px auto}
+.fc-v{color:var(--mute);font-size:17px}
+.fc-v .h{color:var(--ink);font-size:24px}
+.fc-ex{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:8px 0 16px;color:var(--mute)}
+.fc-ex b{color:var(--ink);font-size:22px}
+.btn.big{min-height:56px;padding:12px 28px;font-size:18px;margin-top:14px}
+.btn.no{background:color-mix(in srgb,var(--red) 16%,var(--card))}
+.btn.yes{background:var(--ok);color:#fff}
+.q-prompt{display:grid;justify-items:center;gap:8px;text-align:center;margin:6px 0 14px}
+.q-word{font-size:clamp(28px,6vw,40px);font-weight:800;line-height:1.15;text-align:center}
+.q-word.py{border:0;background:var(--card);border-radius:14px;padding:14px 26px;cursor:pointer;color:var(--red)}
+.qbox{width:min(220px,60vw)}
+.q-ask{text-align:center;color:var(--mute);margin:0 0 14px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{position:relative;min-height:66px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:17px;line-height:1.25}
+.opt kbd{position:absolute;top:6px;left:8px}
+.opts.g .opt{font-size:46px;min-height:100px;line-height:1}
+.opt .ov{font-size:22px;color:var(--mute);margin-left:8px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 15%,var(--card))}
+.opt[disabled]{cursor:default}
+.q-fb{min-height:64px;margin-top:16px;text-align:center}
+.q-fb p{margin:0 0 10px}
+.good{color:var(--ok);font-weight:800;font-size:20px}
+.drbox{width:min(340px,84vw);margin:6px auto 14px;touch-action:none;user-select:none;-webkit-user-select:none}
+.py-s{color:var(--red);font-size:.7em;margin-left:6px}
+.res{text-align:center;padding-top:24px}
+.res-big{font-size:72px;font-weight:800;line-height:1}
+.res-big span{font-size:32px;color:var(--mute)}
+.res-msg{font-size:18px}
+.win{display:inline-block;background:var(--band);color:#fff;font-weight:700;border-radius:12px;padding:12px 18px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
+.chip2{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:10px;background:var(--card);text-decoration:none;min-height:44px}
+.chip2 .h{font-size:24px}
+.xfer{background:var(--card);border-radius:14px;padding:18px;margin:8px 0 48px;max-width:760px}
+.xfer h2{margin:0 0 6px;font-size:20px}
+.xfer p{margin:0 0 12px;color:var(--mute)}
+.xfer textarea{width:100%;min-height:96px;font:14px/1.4 ui-monospace,monospace;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin:10px 0;word-break:break-all}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;max-width:min(92vw,460px);font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(max-width:600px){kbd{display:none}.opts.g .opt{font-size:40px;min-height:88px}.ses-title{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><span class="seal h">部</span>Ключи<span class="lg2">&nbsp;китайского</span></a>
+  <span class="sync synctxt"></span>
+  <nav><a href="#home" data-nav="home">Уровни</a><a href="#all" data-nav="all">Все 214</a></nav>
+</div></header>
+<main id="view"><section class="hero"><div class="wrap"><div><h1>214 ключей китайского</h1><p>Загружаю…</p></div></div></section></main>
+<div class="ses" id="session" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="radicals.js"></script>
+<script src="hanzi-writer.min.js"></script>
+<script>
+{
+const MIN = 60e3, DAY = 864e5;
+const IV = [0, 10 * MIN, DAY, 3 * DAY, 7 * DAY, 16 * DAY, 35 * DAY, 90 * DAY];
+const KEY = "kluchi-progress-v1";
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const R = window.RADICALS, LV = window.LEVELS;
+const byN = new Map(R.map(r => [r.n, r]));
+{ let i = 0; LV.forEach((L, li) => { L.items = R.slice(i, i + L.size); L.items.forEach(r => { r.lv = li; }); i += L.size; }); }
+
+const $ = s => document.querySelector(s);
+const view = $("#view"), sesEl = $("#session");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+const dayKey = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const isOne = w => Array.from(w).length === 1;
+const COMPONENT_ONLY = "艹辶攵";
+const sayText = r => COMPONENT_ONLY.includes(r.c) && r.k ? r.k : r.c;
+const forms = r => [r.c, r.k, ...Array.from(r.v)].filter(Boolean);
+
+/* ---------- прогресс ---------- */
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.p) return { p: s.p, open: s.open || [], days: s.days || {} }; } catch (e) { /* нет хранилища */ }
+  return { p: {}, open: [], days: {} };
+}
+let st = load();
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* приватный режим */ } }
+const prog = n => st.p[n] || { b: 0, d: 0, t: 0 };
+function setProg(n, v) { const rec = { n, ...v }; st = { ...st, p: { ...st.p, [n]: rec } }; persist(); queue("r" + n, rec); }
+function bumpDay() {
+  const k = dayKey(), days = { ...st.days, [k]: (st.days[k] || 0) + 1 };
+  const keys = Object.keys(days).sort();
+  while (keys.length > 120) delete days[keys.shift()];
+  st = { ...st, days }; persist(); queueMeta();
+}
+function grade(n, ok) {
+  const now = Date.now(), p = prog(n);
+  let b = p.b;
+  if (ok) { if (b < 2 || p.d <= now) b = Math.min(b + 1, IV.length - 1); } else b = 1;
+  setProg(n, { b, d: now + IV[b], t: now }); bumpDay();
+}
+function seen(n) { if (prog(n).b === 0) { const now = Date.now(); setProg(n, { b: 1, d: now, t: now }); } }
+const known = r => prog(r.n).b >= 2;
+const lvDone = li => LV[li].items.filter(known).length >= Math.ceil(LV[li].size * 0.8);
+const lvOpen = li => li === 0 || lvDone(li - 1) || st.open.includes(li);
+const curLv = () => { for (let i = 0; i < LV.length; i++) if (lvOpen(i) && !lvDone(i)) return i; return LV.length - 1; };
+const dueList = () => { const now = Date.now(); return R.filter(r => { const p = prog(r.n); return p.b >= 1 && p.d <= now; }); };
+function streak() {
+  const d = new Date(); let n = 0;
+  if (!st.days[dayKey(d)]) d.setDate(d.getDate() - 1);
+  while (st.days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+/* ---------- синхронизация через аккаунт Claude ---------- */
+let db = null, dbPath = null, flushTimer = 0, flushing = false;
+const pend = new Map();
+const SYNC_TEXT = { ok: "☁ Прогресс сохраняется в аккаунте", local: "Прогресс хранится в этом браузере", err: "Не удалось сохранить в аккаунт" };
+let syncNow = "local";
+function syncState(s) { syncNow = s; document.querySelectorAll(".synctxt").forEach(el => { el.textContent = SYNC_TEXT[s] || ""; }); }
+function queue(id, data) { if (!db) return; pend.set(id, data); clearTimeout(flushTimer); flushTimer = setTimeout(flush, 700); }
+function queueMeta() { queue("meta", { kind: "meta", open: st.open, days: st.days, t: Date.now() }); }
+async function flush() {
+  if (flushing || !db) return;
+  flushing = true;
+  try {
+    while (pend.size) {
+      const [id, data] = pend.entries().next().value;
+      pend.delete(id);
+      try { await db.doc(dbPath + "/" + id).set(data); syncState("ok"); } catch (e) { syncState("err"); }
+    }
+  } finally { flushing = false; }
+}
+async function initSync() {
+  const c = window.claude;
+  if (!c || typeof c.use !== "function") { syncState("local"); return; }
+  try {
+    const [d, u] = await Promise.all([c.use("db"), c.use("user")]);
+    if (!d || !u) { syncState("local"); return; }
+    const id = await u.id();
+    if (!id) { syncState("local"); return; }
+    const snap = await d.collection("data/users/" + id).get();
+    const remote = {}; let meta = null;
+    for (const s of snap.docs) { const v = s.data(); if (!v) continue; if (v.kind === "meta") meta = v; else if (v.n) remote[v.n] = v; }
+    const p = { ...st.p };
+    for (const [n, v] of Object.entries(remote)) if (!p[n] || (v.t || 0) > (p[n].t || 0)) p[n] = { n: +n, b: v.b, d: v.d, t: v.t };
+    let open = st.open, days = st.days;
+    if (meta) {
+      open = [...new Set([...open, ...(meta.open || [])])];
+      days = { ...(meta.days || {}) };
+      for (const [k, v] of Object.entries(st.days)) days[k] = Math.max(days[k] || 0, v);
+    }
+    st = { p, open, days }; persist();
+    db = d; dbPath = "data/users/" + id;
+    for (const [n, v] of Object.entries(p)) { const r = remote[n]; if (!r || (v.t || 0) > (r.t || 0)) queue("r" + n, v); }
+    queueMeta(); syncState("ok");
+    if (!ses) render();
+  } catch (e) { syncState("local"); }
+}
+
+/* ---------- озвучка ---------- */
+let zhVoice = null, warnedVoice = false;
+function pickVoice() {
+  if (!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  zhVoice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang)) || vs.find(v => /^cmn/i.test(v.lang)) || null;
+}
+function say(text) {
+  if (!text) return;
+  if (!("speechSynthesis" in window)) { toast("Этот браузер не умеет озвучивать"); return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN"; u.rate = 0.8;
+    if (zhVoice) u.voice = zhVoice;
+    speechSynthesis.speak(u);
+    if (!zhVoice && speechSynthesis.getVoices().length && !warnedVoice) { warnedVoice = true; toast("Китайский голос не найден — добавь его в настройках системы (Речь → Голоса)"); }
+  } catch (e) { toast("Не получилось озвучить"); }
+}
+
+let toastTimer = 0;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 3200); }
+
+/* ---------- анимация черт (Hanzi Writer) ---------- */
+let strokesReady = Promise.resolve();
+const GRID = '<svg class="gl" viewBox="0 0 100 100" aria-hidden="true"><path d="M0 50H100M50 0V100M0 0L100 100M100 0L0 100"/></svg>';
+function colorOf(v) { const p = document.createElement("i"); p.style.color = `var(${v})`; document.body.append(p); const c = getComputedStyle(p).color; p.remove(); return c; }
+function fallback(el, ch) { el.innerHTML = GRID + `<span class="fb">${esc(ch)}</span>`; }
+function mkWriter(el, ch, o = {}) {
+  if (!el) return null;
+  el.innerHTML = GRID;
+  if (!window.HanziWriter) { fallback(el, ch); return null; }
+  const size = o.size || el.clientWidth || 200;
+  const opts = {
+    width: size, height: size, padding: Math.round(size * 0.07),
+    showOutline: o.outline !== false, showCharacter: o.show !== false,
+    strokeColor: o.color || colorOf("--ink"), outlineColor: o.outlineColor || colorOf("--line"),
+    drawingColor: colorOf("--ink"), highlightColor: colorOf("--gold"), drawingWidth: Math.max(12, size / 18),
+    strokeAnimationSpeed: 1.1, delayBetweenStrokes: 160,
+    charDataLoader: (c, done, fail) => { strokesReady.then(() => { const d = window.STROKES && window.STROKES[c]; if (d) done(d); else fail(new Error("нет данных")); }); },
+    onLoadCharDataError: () => fallback(el, ch),
+  };
+  if (o.radical) opts.radicalColor = colorOf("--red");
+  try { return HanziWriter.create(el, ch, opts); } catch (e) { fallback(el, ch); return null; }
+}
+let gen = 0;
+function loopAnim(w) {
+  if (!w || RM) return;
+  const g = gen;
+  const go = () => { if (g !== gen) return; w.animateCharacter({ onComplete: () => setTimeout(go, 1800) }); };
+  go();
+}
+
+/* ---------- страницы ---------- */
+const ACTS = [
+  { k: "learn", t: "Знакомство" }, { k: "cards", t: "Карточки" }, { k: "quiz", t: "Тест" },
+  { k: "find", t: "Найди ключ" }, { k: "draw", t: "Рисовать" },
+];
+function tile(r) {
+  const b = prog(r.n).b, s = b === 0 ? 0 : b === 1 ? 1 : b < 4 ? 2 : 4;
+  const alt = [r.k, r.v].filter(Boolean).join(" ");
+  const key = norm(`${r.c} ${r.k} ${r.v} ${r.p} ${r.m} ${r.n}`);
+  return `<a class="tile s${s}" href="#r-${r.n}" data-s="${esc(key)}"><span class="tg h">${esc(r.c)}</span><span class="tv h">${alt ? esc(alt) : "&nbsp;"}</span><span class="tm">${esc(r.m)}</span><span class="tp">${esc(r.p)}</span><span class="dots" aria-label="знание ${Math.min(b, 4)} из 4">${[1, 2, 3, 4].map(i => `<i class="${b >= i ? "on" : ""}"></i>`).join("")}</span></a>`;
+}
+function lvCard(L, li) {
+  const k = L.items.filter(known).length, open = lvOpen(li), done = lvDone(li), cur = li === curLv();
+  const pct = Math.round(k / L.size * 100);
+  const state = done ? "пройден ✓" : cur ? "сейчас" : open ? "открыт" : "закрыт";
+  return `<a class="lvl ${cur ? "cur" : ""} ${open ? "" : "lock"}" href="#level-${li + 1}"><div class="lvl-top"><span>Уровень ${li + 1} · ${L.size} ${plural(L.size, "ключ", "ключа", "ключей")}</span><span>${state}</span></div><div class="lvl-name">${esc(L.name)}</div><div class="lvl-g h">${L.items.slice(0, 10).map(r => esc(r.c)).join("")}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="lvl-meta">${k} из ${L.size} знаешь</div></a>`;
+}
+function viewHome() {
+  const due = dueList(), kn = R.filter(known).length, cl = curLv(), L = LV[cl];
+  const fresh = L.items.filter(r => prog(r.n).b === 0);
+  const hero = fresh[0] || due[0] || L.items[Math.random() * L.size | 0];
+  const cta = due.length
+    ? `<button class="btn pri" data-act="review">Повторить ${due.length} ${plural(due.length, "ключ", "ключа", "ключей")}</button>`
+    : fresh.length
+      ? `<button class="btn pri" data-act="start" data-kind="learn" data-lv="${cl}">Учить уровень ${cl + 1}</button>`
+      : `<button class="btn pri" data-act="start" data-kind="quiz" data-lv="${cl}">Тест уровня ${cl + 1}</button>`;
+  const s = streak();
+  view.innerHTML = `<section class="hero"><div class="wrap"><div>
+    <h1>214 ключей китайского — от главных к редким</h1>
+    <p>Ключ — смысловая часть иероглифа. Знаешь ключи — видишь, из чего сложен любой знак, и догадываешься о его смысле. Учи по уровням: знакомство, карточки, тесты и рисование черт.</p>
+    <div class="stats"><div class="stat"><b>${kn}</b><span>из 214 знаешь</span></div><div class="stat"><b>${due.length}</b><span>на повторение</span></div><div class="stat"><b>${s}</b><span>${plural(s, "день", "дня", "дней")} подряд</span></div></div>
+    <div class="row">${cta}<a class="btn ghost" href="#level-${cl + 1}">Уровень ${cl + 1}: ${esc(L.name)}</a></div></div>
+    <div class="hero-pic"><div class="box hw" id="heroW"></div><a class="hero-cap" href="#r-${hero.n}"><span class="h">${esc(hero.c)}</span>${esc(hero.p)} · ${esc(hero.m)}</a></div>
+  </div></section>
+  <section class="wrap"><h2>Уровни</h2><div class="levels">${LV.map(lvCard).join("")}</div>
+  <p class="note">Уровень пройден, когда ты знаешь 80% его ключей, — тогда открывается следующий. Изученные ключи возвращаются на повторение через 10 минут, день, 3 дня, неделю и дальше. Ошибка — и ключ начинает путь заново.</p><p class="note synctxt">${SYNC_TEXT[syncNow]}</p>
+  <div class="xfer" id="xfer"><h2>Перенос прогресса</h2><p>Прогресс хранится на этом устройстве. Чтобы продолжить на другом — скопируй код здесь и вставь его там.</p>
+  <div class="row"><button class="btn pri" data-act="export">Скопировать код прогресса</button><button class="btn" data-act="import-open">Вставить код с другого устройства</button></div>
+  <div id="xbox" hidden><textarea id="xcode" aria-label="Код прогресса" spellcheck="false"></textarea><div class="row" id="xrow"></div></div></div></section>`;
+  loopAnim(mkWriter($("#heroW"), hero.c, { color: "#ffffff", outlineColor: "rgba(255,255,255,.28)" }));
+}
+function viewLevel(li) {
+  const L = LV[li], open = lvOpen(li), k = L.items.filter(known).length;
+  view.innerHTML = `<section class="band"><div class="wrap">
+    <a class="back" href="#home">← Все уровни</a>
+    <h1>Уровень ${li + 1} · ${esc(L.name)}</h1>
+    <p>${k} из ${L.size} знаешь${lvDone(li) ? " · уровень пройден" : ` · для прохождения нужно ${Math.ceil(L.size * 0.8)}`}</p>
+    ${open
+      ? `<div class="row">${ACTS.map(a => `<button class="btn ${a.k === "learn" ? "pri" : "ghost"}" data-act="start" data-kind="${a.k}" data-lv="${li}">${a.t}</button>`).join("")}</div>`
+      : `<div class="locked"><p>Уровень откроется, когда пройдёшь уровень ${li}. Уже знаешь эти ключи?</p><button class="btn pri" data-act="unlock" data-lv="${li}">Открыть сейчас</button></div>`}
+  </div></section>
+  <section class="wrap">
+    <div class="legend"><span><i style="background:var(--line)"></i>новый</span><span><i style="background:var(--lrn)"></i>учишь</span><span><i style="background:var(--red)"></i>знаешь — больше точек, крепче память</span></div>
+    <div class="grid">${L.items.map(tile).join("")}</div>
+    <div class="pager">${li > 0 ? `<a href="#level-${li}">← Уровень ${li}</a>` : "<span></span>"}${li < LV.length - 1 ? `<a href="#level-${li + 2}">Уровень ${li + 2} →</a>` : ""}</div>
+  </section>`;
+}
+function viewAll() {
+  view.innerHTML = `<section class="band"><div class="wrap"><h1>Все 214 ключей</h1><p>По порядку изучения: сначала самые нужные.</p>
+    <input class="search" id="q" type="search" placeholder="Поиск: вода, shui, 水, 85" autocomplete="off" aria-label="Поиск ключа"></div></section>
+  <section class="wrap">${LV.map((L, li) => `<div class="lvgroup"><h2>Уровень ${li + 1} · ${esc(L.name)}</h2><div class="grid">${L.items.map(tile).join("")}</div></div>`).join("")}<p class="note" id="none" hidden>Ничего не нашлось.</p></section>`;
+  $("#q").addEventListener("input", e => {
+    const q = norm(e.target.value.trim());
+    let any = false;
+    view.querySelectorAll(".lvgroup").forEach(g => {
+      let vis = 0;
+      g.querySelectorAll(".tile").forEach(t => { const m = !q || t.dataset.s.includes(q); t.hidden = !m; if (m) vis++; });
+      g.hidden = !vis; if (vis) any = true;
+    });
+    $("#none").hidden = any;
+  });
+}
+function exHTML(e) {
+  const pic = isOne(e.w) ? `<span class="box mini" data-ch="${esc(e.w)}"></span>` : `<span class="ex-w h">${esc(e.w)}</span>`;
+  return `<button class="ex" data-act="ex" data-w="${esc(e.w)}">${pic}<span><b>${esc(e.p)}</b><small>${esc(e.m)}</small></span></button>`;
+}
+function rcard(r) {
+  const fs = forms(r);
+  return `<div class="rcard"><div class="rc-pic"><div class="box main"></div><div class="row c"><button class="btn" data-act="anim">▶ Порядок черт</button><button class="btn" data-act="say" data-t="${esc(sayText(r))}">🔊 ${esc(r.p)}</button></div></div>
+  <div class="rc-info"><div class="rc-num">Ключ №${r.n} по словарю Канси · <span data-strokes="${esc(r.c)}">…</span> · уровень ${r.lv + 1}</div>
+  <div class="rc-mean"><span class="emo">${r.e}</span> ${esc(r.m)}</div>
+  <div class="rc-py">${esc(r.p)}</div>
+  <p class="rc-hint">${esc(r.h)}</p>
+  ${fs.length > 1 ? `<div class="vars"><span class="mute">Формы — нажми, чтобы увидеть черты:</span>${fs.map(ch => `<button class="chip h" data-act="form" data-ch="${esc(ch)}">${esc(ch)}</button>`).join("")}</div>` : ""}
+  <h3>Где встречается</h3>
+  <div class="exs">${r.x.map(exHTML).join("")}</div>
+  <p class="mute" style="font-size:14px">Красным в иероглифе выделен ключ. Нажми на пример, чтобы услышать и увидеть черты.</p></div></div>`;
+}
+function fillStrokes(root) {
+  strokesReady.then(() => root.querySelectorAll("[data-strokes]").forEach(el => {
+    const d = window.STROKES && window.STROKES[el.dataset.strokes];
+    el.textContent = d ? `${d.strokes.length} ${plural(d.strokes.length, "черта", "черты", "черт")}` : "";
+  }));
+}
+function mountCard(root, r) {
+  const card = root.querySelector(".rcard");
+  const w = mkWriter(card.querySelector(".main"), r.c);
+  card._main = w;
+  if (w && !RM) w.animateCharacter();
+  card.querySelectorAll(".mini").forEach(el => { el._w = mkWriter(el, el.dataset.ch, { size: 52, radical: true, outline: false }); });
+  fillStrokes(card);
+}
+function viewR(r) {
+  const i = R.indexOf(r), prev = R[i - 1], next = R[i + 1];
+  view.innerHTML = `<section class="wrap"><div class="crumbs"><a href="#level-${r.lv + 1}">← Уровень ${r.lv + 1} · ${esc(LV[r.lv].name)}</a><span class="row">${prev ? `<a class="btn" href="#r-${prev.n}" aria-label="Предыдущий ключ">← <span class="h">${esc(prev.c)}</span></a>` : ""}${next ? `<a class="btn" href="#r-${next.n}" aria-label="Следующий ключ"><span class="h">${esc(next.c)}</span> →</a>` : ""}</span></div>${rcard(r)}</section>`;
+  mountCard(view, r);
+}
+function render() {
+  gen++;
+  const h = location.hash.slice(1); let m;
+  if (h === "all") viewAll();
+  else if ((m = /^level-(\d+)$/.exec(h)) && LV[+m[1] - 1]) viewLevel(+m[1] - 1);
+  else if ((m = /^r-(\d+)$/.exec(h)) && byN.has(+m[1])) viewR(byN.get(+m[1]));
+  else viewHome();
+  const nav = h === "all" ? "all" : (h === "" || h === "home") ? "home" : "";
+  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === nav));
+}
+
+/* ---------- тренировки ---------- */
+let ses = null, drawOutline = true;
+const pinKey = r => norm(r.p);
+function distract(correct, k, keyFn) {
+  const open = R.filter(x => lvOpen(x.lv));
+  const base = open.length >= 12 ? open : R;
+  const used = new Set([keyFn(correct)]), out = [];
+  for (const r of shuffle(base)) {
+    if (out.length >= k) break;
+    const key = keyFn(r);
+    if (r === correct || used.has(key)) continue;
+    used.add(key); out.push(r);
+  }
+  return out;
+}
+const singles = r => r.x.filter(e => isOne(e.w) && e.w !== r.c);
+function pickType(r) { const t = ["mean", "mean", "glyph", "pinyin"]; if (singles(r).length) t.push("find", "find"); return t[Math.random() * t.length | 0]; }
+function makeQ(r, type) {
+  if (type === "mean") return { type, r, opts: shuffle([r, ...distract(r, 3, x => x.m)]) };
+  if (type === "pinyin") return { type, r, opts: shuffle([r, ...distract(r, 3, pinKey)]) };
+  if (type === "find") { const ex = shuffle(singles(r))[0]; return { type, r, ex, opts: shuffle([r, ...distract(r, 3, x => x.c)]) }; }
+  return { type: "glyph", r, opts: shuffle([r, ...distract(r, 3, x => x.c)]) };
+}
+function startKind(kind, li) {
+  const items = LV[li].items, title = `${ACTS.find(a => a.k === kind).t} · уровень ${li + 1}`;
+  const again = () => startKind(kind, li);
+  if (kind === "learn") {
+    const fresh = items.filter(r => prog(r.n).b === 0);
+    return openSes("learn", fresh.length ? [...fresh, ...items.filter(r => prog(r.n).b > 0)] : items, title, li, again);
+  }
+  if (kind === "cards") return openSes("cards", shuffle(items), title, li, again);
+  if (kind === "draw") return openSes("draw", shuffle(items), title, li, again);
+  if (kind === "find") return openSes("quiz", shuffle(items.filter(r => singles(r).length)).map(r => makeQ(r, "find")), title, li, again);
+  return openSes("quiz", shuffle(items).map(r => makeQ(r, pickType(r))), title, li, again);
+}
+function review() {
+  const due = shuffle(dueList()).slice(0, 20);
+  if (!due.length) { toast("Пока нечего повторять — загляни позже"); return; }
+  openSes("quiz", due.map(r => makeQ(r, pickType(r))), "Повторение", null, review);
+}
+function openSes(kind, list, title, li, again) {
+  if (!list.length) { toast("В этом уровне нет подходящих заданий"); return; }
+  ses = { kind, list, title, li, i: 0, ok: 0, done: 0, wrong: [], retried: new Set(), answered: false, flipped: false, tok: 0, again,
+    doneBefore: li != null && lvDone(li), openBefore: LV.map((_, i) => lvOpen(i)) };
+  sesEl.hidden = false; document.body.classList.add("lock");
+  sesEl.innerHTML = `<div class="ses-top"><button class="x" data-act="close" aria-label="Закрыть">✕</button><div class="ses-title"></div><div class="bar"><i id="sbar"></i></div><div class="ses-count" id="scount"></div></div><div class="ses-body" id="sbody"></div>`;
+  sesEl.querySelector(".ses-title").textContent = title;
+  showStep();
+}
+function closeSes() {
+  ses = null; sesEl.hidden = true; sesEl.innerHTML = ""; document.body.classList.remove("lock");
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  render();
+}
+function showStep() {
+  const body = $("#sbody"), n = ses.list.length;
+  ses.tok++; ses.answered = false;
+  sesEl.scrollTop = 0;
+  $("#sbar").style.width = (Math.min(ses.i, n) / n * 100) + "%";
+  $("#scount").textContent = ses.i < n ? `${ses.i + 1} / ${n}` : `${n} / ${n}`;
+  body.className = "ses-body" + (ses.kind === "learn" && ses.i < n ? " wide" : "");
+  if (ses.i >= n) return endSes(body);
+  ({ learn: learnStep, cards: cardStep, quiz: quizStep, draw: drawStep })[ses.kind](body);
+}
+function nextStep() { if (!ses || ses.i >= ses.list.length) return; ses.i++; ses.flipped = false; showStep(); }
+
+function learnStep(body) {
+  const r = ses.list[ses.i];
+  seen(r.n);
+  body.innerHTML = rcard(r) + `<div class="row c"><button class="btn" data-act="prev" ${ses.i ? "" : "disabled"}>← Назад</button><button class="btn pri" data-act="next">${ses.i < ses.list.length - 1 ? "Дальше →" : "Готово"}</button></div>`;
+  mountCard(body, r);
+  say(sayText(r));
+}
+function cardStep(body) {
+  const r = ses.list[ses.i];
+  const v = r.v ? `<div class="fc-v">в составе: <span class="h">${esc(r.v)}</span></div>` : "";
+  body.innerHTML = !ses.flipped
+    ? `<div class="fc"><div class="big-g h">${esc(r.c)}</div>${v}<p class="mute">Вспомни значение и звучание</p><button class="btn pri big" data-act="flip">Показать ответ <kbd>пробел</kbd></button></div>`
+    : `<div class="fc"><div class="big-g h">${esc(r.c)}</div><div class="rc-mean"><span class="emo">${r.e}</span> ${esc(r.m)}</div><div class="rc-py">${esc(r.p)}</div><p class="rc-hint">${esc(r.h)}</p>
+       <div class="fc-ex">${r.x.map(e => `<span><b class="h">${esc(e.w)}</b> ${esc(e.p)} — ${esc(e.m)}</span>`).join("")}</div>
+       <div class="row c"><button class="btn big no" data-act="rate" data-ok="0">Не помню <kbd>1</kbd></button><button class="btn big yes" data-act="rate" data-ok="1">Помню <kbd>2</kbd></button></div></div>`;
+}
+function flip() { ses.flipped = true; showStep(); say(sayText(ses.list[ses.i])); }
+function rate(ok) {
+  const r = ses.list[ses.i];
+  grade(r.n, ok);
+  if (!ses.retried.has(r.n)) { ses.done++; if (ok) ses.ok++; else ses.wrong.push(r); }
+  if (!ok && !ses.retried.has(r.n)) { ses.retried.add(r.n); ses.list = [...ses.list, r]; }
+  nextStep();
+}
+function quizStep(body) {
+  const q = ses.list[ses.i], r = q.r;
+  const prompts = {
+    mean: () => ({ ask: "Что значит этот ключ?", html: `<div class="big-g h">${esc(r.c)}</div>${r.v ? `<div class="fc-v">в составе: <span class="h">${esc(r.v)}</span></div>` : ""}`, g: false }),
+    glyph: () => ({ ask: "Какой ключ это значит?", html: `<div class="q-word">${esc(r.m)}</div>`, g: true }),
+    pinyin: () => ({ ask: "Какой ключ так звучит? Нажми, чтобы послушать ещё раз", html: `<button class="q-word py" data-act="say" data-t="${esc(sayText(r))}">🔊 ${esc(r.p)}</button>`, g: true }),
+    find: () => ({ ask: "Какой ключ в этом иероглифе главный?", html: `<div class="box qbox" id="qw"></div><div class="fc-v"><b>${esc(q.ex.p)}</b> · ${esc(q.ex.m)}</div>`, g: true }),
+  };
+  const p = prompts[q.type]();
+  const lab = x => p.g ? `<span class="h">${esc(x.c)}</span>${x.v ? `<span class="ov h">${esc(x.v)}</span>` : ""}` : esc(x.m);
+  body.innerHTML = `<div class="q-prompt">${p.html}</div><p class="q-ask">${p.ask}</p>
+    <div class="opts ${p.g ? "g" : ""}">${q.opts.map((x, i) => `<button class="opt" data-act="opt" data-i="${i}"><kbd>${i + 1}</kbd>${lab(x)}</button>`).join("")}</div><div class="q-fb" id="fb"></div>`;
+  if (q.type === "find") mkWriter($("#qw"), q.ex.w, { outline: false });
+  if (q.type === "pinyin") say(sayText(r));
+}
+function answer(i) {
+  if (!ses || ses.answered) return;
+  ses.answered = true;
+  const q = ses.list[ses.i], ok = q.opts[i] === q.r;
+  grade(q.r.n, ok);
+  ses.done++; if (ok) ses.ok++; else ses.wrong.push(q.r);
+  sesEl.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true;
+    if (q.opts[j] === q.r) b.classList.add("ok"); else if (j === i) b.classList.add("bad");
+  });
+  const r = q.r;
+  let html = ok ? `<p class="good">Верно!</p>` : `<p>Правильно: <b class="h" style="font-size:24px">${esc(r.c)}</b> — ${esc(r.m)}, ${esc(r.p)}</p><p class="mute">${esc(r.h)}</p>`;
+  if (q.type === "find") {
+    mkWriter($("#qw"), q.ex.w, { radical: true, outline: false });
+    html += `<p class="mute">Ключ <span class="h">${esc(r.c)}</span> выделен красным</p>`;
+    say(q.ex.w);
+  } else if (q.type !== "pinyin") say(sayText(r));
+  $("#fb").innerHTML = html + `<button class="btn pri" data-act="next">Дальше <kbd>Enter</kbd></button>`;
+  if (ok) { const t = ses.tok; setTimeout(() => { if (ses && ses.tok === t) nextStep(); }, q.type === "find" ? 1700 : 1100); }
+}
+function drawStep(body) {
+  const r = ses.list[ses.i];
+  ses.hinted = false;
+  body.innerHTML = `<p class="q-ask">Нарисуй ключ мышкой или пальцем — черта за чертой</p>
+    <div class="q-word"><span class="emo">${r.e}</span> ${esc(r.m)}<span class="py-s">${esc(r.p)}</span></div>
+    <div class="box drbox" id="dw"></div>
+    <div class="row c"><button class="btn" data-act="outline">${drawOutline ? "Скрыть контур" : "Показать контур"}</button><button class="btn" data-act="hint">Подсказать</button><button class="btn" data-act="skip">Пропустить</button></div>
+    <div class="q-fb" id="fb"><p class="mute">После трёх ошибок подряд черта подсветится сама.</p></div>`;
+  ses.w = mkWriter($("#dw"), r.c, { show: false, outline: drawOutline });
+  if (!ses.w) { $("#fb").innerHTML = `<p>Рисование недоступно: не загрузилась библиотека черт.</p><button class="btn pri" data-act="next">Дальше</button>`; ses.answered = true; return; }
+  startQuiz();
+}
+function startQuiz() {
+  const t = ses.tok;
+  ses.w.quiz({ showHintAfterMisses: 3, highlightOnComplete: true, onComplete: ({ totalMistakes }) => { if (ses && ses.tok === t) drawDone(totalMistakes); } });
+}
+function drawDone(m) {
+  if (ses.answered) return;
+  ses.answered = true;
+  const r = ses.list[ses.i], ok = !ses.hinted && m <= 2;
+  grade(r.n, ok); ses.done++; if (ok) ses.ok++; else ses.wrong.push(r);
+  say(sayText(r));
+  $("#fb").innerHTML = (ok ? `<p class="good">Отлично! Ошибок: ${m}</p>` : `<p>Готово${ses.hinted ? " с подсказкой" : `, ошибок: ${m}`} — этот ключ вернётся на повторение.</p>`) + `<button class="btn pri" data-act="next">Дальше <kbd>Enter</kbd></button>`;
+}
+function drawHint() {
+  if (!ses.w || ses.answered) return;
+  ses.hinted = true;
+  const w = ses.w, t = ses.tok;
+  w.cancelQuiz();
+  w.animateCharacter({ onComplete: () => { if (!ses || ses.tok !== t) return; w.hideCharacter(); startQuiz(); } });
+}
+function drawSkip() {
+  const r = ses.list[ses.i];
+  if (!ses.answered) { grade(r.n, false); ses.done++; ses.wrong.push(r); }
+  nextStep();
+}
+function endSes(body) {
+  if (ses.kind === "learn") {
+    body.innerHTML = `<div class="res"><div class="res-big">${ses.list.length}</div><p class="res-msg">${plural(ses.list.length, "ключ", "ключа", "ключей")} просмотрено. Теперь закрепи их — так они запомнятся.</p>
+      <div class="row c">${ses.li != null ? `<button class="btn pri" data-act="start" data-kind="quiz" data-lv="${ses.li}">Тест</button><button class="btn" data-act="start" data-kind="cards" data-lv="${ses.li}">Карточки</button>` : ""}<button class="btn" data-act="close">Закрыть</button></div></div>`;
+    return;
+  }
+  const total = ses.done, ratio = total ? ses.ok / total : 0;
+  const msg = ratio >= 0.9 ? "Отлично!" : ratio >= 0.6 ? "Хорошо, ещё немного практики." : "Ничего страшного — ошибки вернутся на повторение.";
+  const won = ses.li != null && !ses.doneBefore && lvDone(ses.li);
+  const opened = LV.map((_, i) => i).filter(i => !ses.openBefore[i] && lvOpen(i));
+  const wrong = [...new Set(ses.wrong)];
+  body.innerHTML = `<div class="res"><div class="res-big">${ses.ok}<span> / ${total}</span></div><p class="res-msg">${msg}</p>
+    ${won ? `<p class="win">Уровень ${ses.li + 1} пройден!${opened.length ? ` Открыт уровень ${opened[0] + 1}.` : ""}</p>` : ""}
+    ${wrong.length ? `<h3>Стоит повторить</h3><div class="chips">${wrong.map(r => `<a class="chip2" href="#r-${r.n}" data-act="close"><span class="h">${esc(r.c)}</span>${esc(r.m)}</a>`).join("")}</div>` : ""}
+    <div class="row c">${ses.again ? `<button class="btn" data-act="again">Ещё раз</button>` : ""}<button class="btn pri" data-act="close">Готово</button></div></div>`;
+}
+
+/* ---------- перенос прогресса между устройствами ---------- */
+const CODE_PREFIX = "KL1:";
+function exportCode() {
+  const rows = Object.values(st.p).map(v => [v.n, v.b, v.d, v.t]);
+  return CODE_PREFIX + btoa(JSON.stringify({ r: rows, o: st.open, d: st.days }));
+}
+function importCode(text) {
+  const raw = String(text || "").trim();
+  if (!raw.startsWith(CODE_PREFIX)) throw new Error("Это не код прогресса — он начинается с KL1:");
+  const data = JSON.parse(atob(raw.slice(CODE_PREFIX.length)));
+  if (!data || !Array.isArray(data.r)) throw new Error("Код повреждён — скопируй его заново");
+  const p = { ...st.p }; let added = 0;
+  for (const row of data.r) {
+    const [n, b, d, t] = row.map(Number);
+    if (!byN.has(n) || !(b >= 0 && b < IV.length) || !Number.isFinite(d) || !Number.isFinite(t)) continue;
+    if (!p[n] || (p[n].t || 0) < t) { p[n] = { n, b, d, t }; added++; }
+  }
+  const open = [...new Set([...st.open, ...(Array.isArray(data.o) ? data.o.filter(i => Number.isInteger(i) && LV[i]) : [])])];
+  const days = { ...st.days };
+  for (const [k, v] of Object.entries(data.d || {})) if (/^\d{4}-\d{2}-\d{2}$/.test(k) && Number.isFinite(+v)) days[k] = Math.max(days[k] || 0, +v);
+  st = { p, open, days }; persist();
+  for (const v of Object.values(p)) queue("r" + v.n, v);
+  queueMeta();
+  return added;
+}
+async function doExport() {
+  const code = exportCode(), box = $("#xbox"), ta = $("#xcode");
+  box.hidden = false; ta.value = code; ta.readOnly = true;
+  $("#xrow").innerHTML = "";
+  try { await navigator.clipboard.writeText(code); toast("Код скопирован — отправь его себе и вставь на другом устройстве"); }
+  catch (e) { ta.focus(); ta.select(); toast("Выдели код и скопируй вручную"); }
+}
+function openImport() {
+  const box = $("#xbox"), ta = $("#xcode");
+  box.hidden = false; ta.readOnly = false; ta.value = ""; ta.placeholder = "Вставь сюда код, который начинается с KL1:";
+  $("#xrow").innerHTML = `<button class="btn pri" data-act="import">Загрузить прогресс</button>`;
+  ta.focus();
+}
+function doImport() {
+  try { const n = importCode($("#xcode").value); toast(n ? `Готово: обновлено ${n} ${plural(n, "ключ", "ключа", "ключей")}` : "Здесь уже всё самое свежее"); render(); }
+  catch (e) { toast(e instanceof Error ? e.message : "Не получилось прочитать код"); }
+}
+
+/* ---------- события ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const a = b.dataset.act;
+  if (a === "say") say(b.dataset.t);
+  else if (a === "anim") { const w = b.closest(".rcard")._main; if (w) w.animateCharacter(); }
+  else if (a === "form") {
+    const w = b.closest(".rcard")._main;
+    if (w) Promise.resolve(w.setCharacter(b.dataset.ch)).then(() => w.animateCharacter()).catch(() => {});
+    say(b.dataset.ch);
+  }
+  else if (a === "ex") { say(b.dataset.w); const m = b.querySelector(".mini"); if (m && m._w) m._w.animateCharacter(); }
+  else if (a === "start") startKind(b.dataset.kind, +b.dataset.lv);
+  else if (a === "review") review();
+  else if (a === "unlock") { const li = +b.dataset.lv; st = { ...st, open: [...new Set([...st.open, li])] }; persist(); queueMeta(); render(); }
+  else if (a === "close") closeSes();
+  else if (a === "export") doExport();
+  else if (a === "import-open") openImport();
+  else if (a === "import") doImport();
+  else if (!ses) return;
+  else if (a === "next") nextStep();
+  else if (a === "prev") { if (ses.i > 0) { ses.i--; showStep(); } }
+  else if (a === "flip") flip();
+  else if (a === "rate") rate(b.dataset.ok === "1");
+  else if (a === "opt") answer(+b.dataset.i);
+  else if (a === "hint") drawHint();
+  else if (a === "skip") drawSkip();
+  else if (a === "outline") { drawOutline = !drawOutline; if (ses.w) drawOutline ? ses.w.showOutline() : ses.w.hideOutline(); b.textContent = drawOutline ? "Скрыть контур" : "Показать контур"; }
+  else if (a === "again") { const f = ses.again; if (f) f(); }
+});
+document.addEventListener("keydown", e => {
+  const el = e.target instanceof Element ? e.target : null;
+  if (!ses || (el && el.matches("input,textarea"))) return;
+  const k = e.key, onBtn = !!(el && el.matches("button"));
+  if (k === "Escape") { closeSes(); return; }
+  if (ses.i >= ses.list.length) return;
+  if (ses.kind === "quiz" && !ses.answered && /^[1-4]$/.test(k)) { answer(+k - 1); return; }
+  if (ses.kind === "cards") {
+    if (!ses.flipped && (k === " " || k === "Enter") && !onBtn) { e.preventDefault(); flip(); return; }
+    if (ses.flipped && (k === "1" || k === "2")) { rate(k === "2"); return; }
+  }
+  if ((k === "Enter" || k === "ArrowRight") && !onBtn && (ses.kind === "learn" || ses.answered)) { e.preventDefault(); nextStep(); }
+  if (k === "ArrowLeft" && ses.kind === "learn" && ses.i > 0) { ses.i--; showStep(); }
+});
+window.addEventListener("hashchange", () => { if (ses) closeSes(); else render(); window.scrollTo(0, 0); });
+
+{
+  const s = document.createElement("script");
+  s.src = "strokes.js";
+  strokesReady = new Promise(res => { s.onload = res; s.onerror = () => { toast("Не загрузились данные о чертах — анимация недоступна"); res(); }; });
+  document.body.append(s);
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+if ("serviceWorker" in navigator && /github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
+  navigator.serviceWorker.register("sw.js").catch(() => { /* офлайн-режим недоступен */ });
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+syncState("local");
+render();
+initSync();
+}
+</script>
+</body>
+</html>
